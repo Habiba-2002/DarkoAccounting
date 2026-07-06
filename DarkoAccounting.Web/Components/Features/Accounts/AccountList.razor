@@ -1,0 +1,65 @@
+﻿@page "/accounts"
+
+@using DarkoAccounting.Application.Features.Accounts.DTOs
+@using DarkoAccounting.Application.Features.Accounts.Interfaces
+
+@inject IAccountService AccountService
+
+<PageTitle>Chart of Accounts</PageTitle>
+
+<h3>Chart of Accounts</h3>
+
+<p>
+    <button class="btn btn-primary">
+        + New Account
+    </button>
+</p>
+
+@if (accounts == null)
+{
+    <p>Loading...</p>
+}
+else if (!accounts.Any())
+{
+    <div class="alert alert-info">
+        No accounts found.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Posting</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var account in accounts)
+            {
+                <tr>
+                    <td>@account.Code</td>
+                    <td>@account.Name</td>
+                    <td>@account.Type</td>
+                    <td>@(account.AllowPosting ? "Yes" : "No")</td>
+                    <td>@(account.IsActive ? "Active" : "Inactive")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+
+    private List<AccountDto>? accounts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        accounts = await AccountService.GetAllAsync();
+    }
+
+}
