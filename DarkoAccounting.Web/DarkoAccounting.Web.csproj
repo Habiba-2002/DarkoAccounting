@@ -15,7 +15,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DarkoAccounting.Application\DarkoAccounting.Application.csproj" />
+    <ProjectReference Include="..\DarkoAccounting.Domain\DarkoAccounting.Domain.csproj" />
     <ProjectReference Include="..\DarkoAccounting.Infrastructure\DarkoAccounting.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Components\Features\Accounts\Components\" />
+    <Folder Include="Components\Features\Accounts\Models\" />
   </ItemGroup>
 
 </Project>

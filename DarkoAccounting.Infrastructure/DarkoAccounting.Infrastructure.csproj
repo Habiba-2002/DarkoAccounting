@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DarkoAccounting.Application\DarkoAccounting.Application.csproj" />
     <ProjectReference Include="..\DarkoAccounting.Domain\DarkoAccounting.Domain.csproj" />
   </ItemGroup>
 
